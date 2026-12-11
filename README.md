@@ -1,65 +1,95 @@
-# DOKUMENTACJA PROGRAMU
+# DOKUMENTACJA TECHNICZNA PROGRAMU
 ## System Rezerwacji Biletów
 
-### 1. Cel programu
+### 1. Cel i przeznaczenie programu
 
-Celem programu jest stworzenie konsolowego systemu umożliwiającego zarządzanie wydarzeniami oraz rezerwacją miejsc. Program pozwala dodawać wydarzenia, rezerwować i anulować miejsca, wyszukiwać wydarzenia oraz zapisywać i odczytywać dane z pliku tekstowego.
+Celem programu jest stworzenie konsolowego systemu rezerwacji biletów, który umożliwia zarządzanie wydarzeniami oraz kontrolowanie dostępności miejsc. Aplikacja pozwala użytkownikowi dodawać nowe wydarzenia, rezerwować bilety, anulować istniejące rezerwacje, wyszukiwać wydarzenia oraz wyświetlać ich listę.
 
-### 2. Zastosowane technologie
+Program umożliwia również zapisywanie danych do pliku tekstowego i ponowne ich odczytywanie. Dzięki temu informacje o wydarzeniach i liczbie zarezerwowanych miejsc mogą być przechowywane również po zamknięciu aplikacji.
 
-- Język programowania: C#
-- Środowisko: .NET
-- Typ aplikacji: aplikacja konsolowa
-- Przechowywanie danych: plik tekstowy TXT
-- Obsługa danych: kolekcja List oraz LINQ
-- Testowanie: testy automatyczne
+### 2. Zastosowane technologie i biblioteki
 
-### 3. Opis klas programu
+Program został napisany w języku C# z wykorzystaniem platformy .NET.
 
-**Klasa WynikOperacji**
+W projekcie zastosowano następujące biblioteki i przestrzenie nazw:
 
-Odpowiada za przechowywanie wyniku wykonanej operacji. Zawiera dwie właściwości:
-- Sukces – informuje, czy operacja zakończyła się powodzeniem.
-- Komunikat – przechowuje informację o wyniku operacji.
+- `System` – podstawowe funkcje języka, obsługa konsoli i wyjątków.
+- `System.Collections.Generic` – wykorzystanie kolekcji List.
+- `System.Globalization` – obsługa formatowania i odczytywania dat.
+- `System.IO` – operacje zapisu i odczytu plików.
+- `System.Linq` – wyszukiwanie, filtrowanie i sortowanie danych.
+- `System.Text` – obsługa tekstu oraz kodowania UTF-8.
 
-Posiada metody statyczne Ok() i Blad(), które tworzą odpowiednio wynik pozytywny lub negatywny.
+Zastosowane rozwiązania pozwalają na uporządkowanie kodu, zarządzanie danymi oraz obsługę operacji wykonywanych przez użytkownika.
 
-**Klasa Wydarzenie**
+### 3. Opis struktury programu i zastosowanych klas
 
-Przechowuje informacje o pojedynczym wydarzeniu:
-- Nazwa wydarzenia.
-- Data i godzina.
-- Całkowita liczba miejsc.
-- Liczba zarezerwowanych miejsc.
+Program został podzielony na kilka klas, z których każda odpowiada za określone zadania. Takie rozwiązanie ułatwia organizację kodu, jego czytelność oraz późniejszą rozbudowę.
 
-Najważniejsze metody:
-- Zarezerwuj() – rezerwuje określoną liczbę miejsc.
-- Anuluj() – anuluje wcześniej wykonaną rezerwację.
-- LiczbaWolnychMiejsc() – oblicza liczbę dostępnych miejsc.
-- ToString() – zwraca informacje o wydarzeniu w postaci tekstowej.
-- DoLiniiPliku() – przygotowuje dane wydarzenia do zapisania w pliku.
-- ZLiniiPliku() – odczytuje dane wydarzenia z pojedynczej linii pliku.
+#### 3.1. Klasa WynikOperacji
 
-Konstruktory sprawdzają poprawność przekazanych danych, np. nazwę wydarzenia oraz liczbę miejsc.
+Klasa `WynikOperacji` odpowiada za przechowywanie informacji o rezultacie wykonanej operacji.
 
-**Klasa SystemRezerwacji**
+Zawiera dwie właściwości:
 
-Odpowiada za zarządzanie wszystkimi wydarzeniami. Przechowuje je w kolekcji List.
+- `Sukces` – określa, czy wykonana operacja zakończyła się powodzeniem.
+- `Komunikat` – przechowuje wiadomość informującą o wyniku działania.
 
-Najważniejsze metody:
-- DodajWydarzenie() – dodaje nowe wydarzenie i sprawdza, czy nie istnieje już wydarzenie o takiej samej nazwie.
-- WyswietlWydarzenia() – wyświetla wszystkie wydarzenia posortowane według daty.
-- ZnajdzWydarzenie() – wyszukuje wydarzenie po nazwie.
-- Zarezerwuj() – wykonuje rezerwację miejsc dla wybranego wydarzenia.
-- Anuluj() – anuluje rezerwację.
-- ZapiszDoPliku() – zapisuje wydarzenia do pliku tekstowego.
-- WczytajZPliku() – odczytuje wydarzenia z pliku i sprawdza poprawność danych.
+Klasa posiada prywatny konstruktor oraz dwie metody statyczne:
 
-**Klasa MenuKonsoli**
+- `Ok()` – tworzy obiekt informujący o poprawnym wykonaniu operacji.
+- `Blad()` – tworzy obiekt informujący o wystąpieniu błędu.
 
-Odpowiada za komunikację z użytkownikiem. Wyświetla menu główne i obsługuje wybór poszczególnych funkcji programu.
+Dzięki tej klasie pozostałe elementy programu mogą w jednolity sposób przekazywać informacje o powodzeniu lub niepowodzeniu wykonywanych czynności.
 
-Dostępne opcje:
+#### 3.2. Klasa Wydarzenie
+
+Klasa `Wydarzenie` przechowuje wszystkie podstawowe informacje dotyczące pojedynczego wydarzenia.
+
+Zawiera następujące właściwości:
+
+- `Nazwa` – nazwa wydarzenia.
+- `Data` – data i godzina wydarzenia.
+- `LiczbaMiejsc` – całkowita liczba dostępnych miejsc.
+- `LiczbaZarezerwowanych` – liczba aktualnie zarezerwowanych miejsc.
+
+Klasa posiada dwa konstruktory. Pierwszy przyjmuje nazwę, datę i liczbę miejsc, a następnie ustawia liczbę rezerwacji na zero. Drugi umożliwia również przekazanie początkowej liczby zarezerwowanych miejsc.
+
+Konstruktory sprawdzają poprawność przekazanych danych. Nazwa nie może być pusta ani zawierać znaku średnika, liczba miejsc musi być większa od zera, a liczba rezerwacji musi mieścić się w dozwolonym zakresie.
+
+Najważniejsze metody klasy:
+
+- `Zarezerwuj()` – zwiększa liczbę zarezerwowanych miejsc, jeśli dostępna jest wystarczająca liczba wolnych miejsc.
+- `Anuluj()` – zmniejsza liczbę zarezerwowanych miejsc, jeśli można anulować wskazaną liczbę.
+- `LiczbaWolnychMiejsc()` – oblicza liczbę wolnych miejsc poprzez odjęcie rezerwacji od całkowitej liczby miejsc.
+- `ToString()` – zwraca informacje o wydarzeniu w czytelnej postaci tekstowej.
+- `DoLiniiPliku()` – przygotowuje dane wydarzenia do zapisania w pliku tekstowym.
+- `ZLiniiPliku()` – odczytuje dane wydarzenia z pojedynczej linii pliku i sprawdza ich poprawność.
+
+#### 3.3. Klasa SystemRezerwacji
+
+Klasa `SystemRezerwacji` odpowiada za zarządzanie wszystkimi wydarzeniami znajdującymi się w programie.
+
+Wykorzystuje kolekcję `List<Wydarzenie>`, w której przechowywane są obiekty reprezentujące poszczególne wydarzenia.
+
+Najważniejsze metody klasy:
+
+- `DodajWydarzenie()` – tworzy nowe wydarzenie i dodaje je do listy. Sprawdza również, czy wydarzenie o takiej samej nazwie już istnieje.
+- `WyswietlWydarzenia()` – wyświetla wszystkie zapisane wydarzenia w kolejności od najwcześniejszej daty.
+- `ZnajdzWydarzenie()` – wyszukuje wydarzenie na podstawie jego nazwy. Wyszukiwanie nie uwzględnia wielkości liter.
+- `Zarezerwuj()` – wyszukuje wydarzenie i przekazuje żądanie rezerwacji do odpowiedniego obiektu.
+- `Anuluj()` – wyszukuje wydarzenie i przekazuje żądanie anulowania rezerwacji.
+- `ZapiszDoPliku()` – zapisuje wszystkie wydarzenia do wskazanego pliku tekstowego.
+- `WczytajZPliku()` – odczytuje wydarzenia z pliku, sprawdza poprawność danych i dodaje prawidłowe wpisy do listy.
+
+Właściwość `Wydarzenia` udostępnia listę wydarzeń w postaci tylko do odczytu, dzięki czemu nie można bezpośrednio modyfikować wewnętrznej kolekcji z zewnątrz klasy.
+
+#### 3.4. Klasa MenuKonsoli
+
+Klasa `MenuKonsoli` odpowiada za komunikację z użytkownikiem. Wyświetla menu główne, pobiera dane z klawiatury i wywołuje odpowiednie metody klasy `SystemRezerwacji`.
+
+W menu dostępne są następujące opcje:
+
 1. Dodaj wydarzenie.
 2. Zarezerwuj bilety.
 3. Anuluj rezerwację.
@@ -69,80 +99,209 @@ Dostępne opcje:
 7. Wczytaj wydarzenia z pliku.
 0. Wyjście z programu.
 
-Klasa zawiera również metody pomocnicze do pobierania tekstu, liczb, dat i ścieżek plików oraz wyświetlania komunikatów.
+Klasa zawiera również metody pomocnicze:
 
-**Klasa TestyAutomatyczne**
+- `Uruchom()` – uruchamia główną pętlę menu i obsługuje wybór użytkownika.
+- `WyswietlMenu()` – wyświetla dostępne opcje programu.
+- `DodajWydarzenie()` – pobiera dane potrzebne do utworzenia wydarzenia.
+- `Rezerwuj()` – pobiera nazwę wydarzenia i liczbę miejsc do rezerwacji.
+- `AnulujRezerwacje()` – pobiera dane potrzebne do anulowania rezerwacji.
+- `WyszukajWydarzenie()` – wyszukuje wydarzenie po nazwie.
+- `ZapiszDoPliku()` – uruchamia zapis danych.
+- `WczytajZPliku()` – uruchamia odczyt danych.
+- `Pokaz()` – wyświetla wynik wykonanej operacji.
+- `WczytajSciezke()` – pobiera nazwę pliku lub ścieżkę do niego.
+- `WczytajTekst()` – pobiera tekst od użytkownika i sprawdza, czy nie jest pusty.
+- `WczytajLiczbe()` – pobiera dodatnią liczbę całkowitą.
+- `WczytajDate()` – pobiera datę i sprawdza jej poprawność.
 
-Odpowiada za sprawdzanie poprawności działania programu. Wykonuje osiem testów obejmujących:
-1. Dodawanie wydarzenia.
-2. Rezerwację miejsc.
-3. Próbę rezerwacji większej liczby miejsc niż dostępna.
-4. Anulowanie rezerwacji.
-5. Próbę anulowania większej liczby miejsc niż zarezerwowana.
-6. Zapis danych do pliku.
-7. Odczyt danych z pliku.
-8. Wyświetlanie listy wydarzeń.
+#### 3.5. Klasa TestyAutomatyczne
 
-Po zakończeniu testów program wyświetla liczbę testów zaliczonych i niezaliczonych.
+Klasa `TestyAutomatyczne` służy do sprawdzania poprawności działania najważniejszych funkcji programu.
 
-**Klasa Program**
+Zawiera dwie zmienne przechowujące liczbę testów zaliczonych i niezaliczonych.
 
-Jest głównym punktem uruchomienia aplikacji. Metoda Main() ustawia kodowanie znaków UTF-8, sprawdza argumenty uruchomienia i uruchamia odpowiednią część programu.
+Główna metoda `Uruchom()` przygotowuje dane testowe, wykonuje poszczególne operacje i sprawdza, czy ich wyniki są zgodne z oczekiwaniami.
 
-Jeżeli program zostanie uruchomiony z argumentem --testy, wykonywane są testy automatyczne. W przeciwnym przypadku uruchamiane jest menu konsoli.
+W programie przygotowano osiem testów:
 
-### 4. Walidacja danych
+1. **Dodanie wydarzenia** – sprawdza, czy wydarzenie zostało poprawnie dodane do listy.
+2. **Rezerwacja miejsc** – sprawdza, czy liczba zarezerwowanych miejsc została prawidłowo zwiększona.
+3. **Nadmierna rezerwacja** – sprawdza, czy program blokuje próbę zarezerwowania większej liczby miejsc niż dostępna.
+4. **Anulowanie rezerwacji** – sprawdza, czy liczba zarezerwowanych miejsc została prawidłowo zmniejszona.
+5. **Anulowanie zbyt wielu miejsc** – sprawdza, czy program nie pozwala anulować większej liczby miejsc niż wcześniej zarezerwowano.
+6. **Zapis do pliku** – sprawdza, czy dane wydarzenia zostały prawidłowo zapisane.
+7. **Wczytanie z pliku** – sprawdza, czy zapisane wcześniej wydarzenia można poprawnie odczytać.
+8. **Wyświetlenie listy** – sprawdza, czy lista wydarzeń zawiera prawidłowe informacje o liczbie miejsc i rezerwacjach.
 
-Program sprawdza poprawność danych wprowadzanych przez użytkownika.
+Metoda `Sprawdz()` odpowiada za ocenę wyników poszczególnych testów. Po zakończeniu wszystkich prób program wyświetla liczbę testów zaliczonych i niezaliczonych.
 
-Zastosowane zabezpieczenia:
+#### 3.6. Klasa Program
+
+Klasa `Program` stanowi główny punkt uruchomienia aplikacji.
+
+Zawiera metodę `Main()`, która odpowiada za rozpoczęcie działania programu.
+
+Na początku ustawiane jest kodowanie znaków UTF-8, aby polskie znaki były prawidłowo wyświetlane w konsoli.
+
+Następnie program sprawdza argumenty uruchomienia. Jeżeli przekazany został argument `--testy`, uruchamiana jest klasa `TestyAutomatyczne`. W przeciwnym przypadku tworzony jest obiekt `SystemRezerwacji` i uruchamiane jest menu konsoli.
+
+Dodatkowo zastosowano obsługę wyjątków, dzięki której program może wyświetlić komunikat o nieoczekiwanym błędzie.
+
+### 4. Walidacja danych i obsługa błędów
+
+W programie zastosowano mechanizmy sprawdzania poprawności danych, aby zapobiec wykonywaniu nieprawidłowych operacji.
+
+Najważniejsze zabezpieczenia:
+
 - Nazwa wydarzenia nie może być pusta.
-- Nazwa nie może zawierać znaku separatora średnika.
+- Nazwa wydarzenia nie może zawierać znaku średnika, który jest separatorem danych w pliku.
 - Liczba wszystkich miejsc musi być większa od zera.
 - Liczba rezerwowanych miejsc musi być dodatnia.
-- Nie można zarezerwować większej liczby miejsc niż dostępna.
+- Nie można zarezerwować większej liczby miejsc niż aktualnie dostępna.
 - Nie można anulować większej liczby miejsc niż wcześniej zarezerwowano.
-- Data musi być podana w formacie dd.MM.yyyy HH:mm.
+- Data musi być podana w odpowiednim formacie.
 - Nie można dodać dwóch wydarzeń o takiej samej nazwie.
+- Podczas odczytu pliku sprawdzana jest poprawność wszystkich zapisanych informacji.
+
+Do sprawdzania danych liczbowych i dat wykorzystano między innymi metody `int.TryParse()` oraz `DateTime.TryParseExact()`. Dzięki nim program może wykryć niepoprawne dane bez przerywania działania aplikacji.
+
+Zastosowano również instrukcje `try-catch`, które przechwytują wyjątki występujące podczas wykonywania operacji na plikach oraz tworzenia wydarzeń.
+
+Komunikaty wyświetlane użytkownikowi informują o powodzeniu operacji za pomocą oznaczenia `[OK]`, a o błędach za pomocą `[BŁĄD]`.
 
 ### 5. Zapis i odczyt danych
 
-Program umożliwia przechowywanie wydarzeń w pliku tekstowym.
+Program posiada funkcję zapisywania oraz odczytywania danych z pliku tekstowego. Rozwiązanie to pozwala zachować wszystkie dodane wydarzenia wraz z informacjami o liczbie miejsc i aktualnie wykonanych rezerwacjach.
 
-Domyślna nazwa pliku to wydarzenia.txt.
+Dzięki temu po ponownym uruchomieniu aplikacji użytkownik nie musi wprowadzać wszystkich danych od początku.
 
-Dane każdego wydarzenia zapisywane są w osobnej linii. Poszczególne informacje oddzielone są średnikiem.
+Domyślnie program korzysta z pliku o nazwie `wydarzenia.txt`. Użytkownik może również podać własną nazwę pliku lub ścieżkę do jego lokalizacji.
 
-Przykładowy zapis:
+#### 5.1. Struktura zapisywanych danych
 
+Każde wydarzenie zapisywane jest w osobnej linii pliku. Poszczególne informacje oddzielone są znakiem średnika (`;`).
+
+Dane zapisywane są w następującej kolejności:
+
+1. Nazwa wydarzenia.
+2. Data i godzina wydarzenia.
+3. Całkowita liczba dostępnych miejsc.
+4. Liczba zarezerwowanych miejsc.
+
+#### 5.2. Przykładowa zawartość pliku
+
+Poniżej przedstawiono przykładowe dane zapisane w pliku `wydarzenia.txt`:
+
+```text
 Koncert;24.12.2026 18:00;100;20
+Spektakl teatralny;31.12.2026 19:30;80;35
+Mecz pilki noznej;05.01.2027 16:00;500;250
+Stand-up;10.01.2027 20:00;120;75
+Festiwal muzyczny;15.01.2027 17:00;1000;800
+Wystawa fotografii;20.01.2027 12:00;60;15
+Konferencja IT;25.01.2027 10:00;200;90
+Pokaz filmowy;30.01.2027 18:30;150;110
+```
 
-Oznacza to:
-- Nazwa: Koncert.
-- Data: 24.12.2026 o godzinie 18:00.
-- Liczba wszystkich miejsc: 100.
-- Liczba zarezerwowanych miejsc: 20.
+Każda linia zawiera informacje o jednym wydarzeniu. Dzięki zastosowaniu stałej kolejności pól program może łatwo odczytać i przypisać poszczególne wartości do odpowiednich właściwości obiektu.
 
-Podczas odczytu program sprawdza poprawność danych oraz pomija niepoprawne linie i powtarzające się wydarzenia.
+#### 5.3. Przykładowa interpretacja danych
 
-### 6. Sposób uruchomienia programu
+Przykładowo linia:
 
-Po uruchomieniu aplikacji wyświetla się menu główne. Użytkownik wybiera odpowiednią opcję, wpisując jej numer.
+`Koncert;24.12.2026 18:00;100;20`
 
-Program informuje o powodzeniu operacji za pomocą komunikatu [OK], a o błędach za pomocą komunikatu [BŁĄD].
+oznacza, że wydarzenie o nazwie „Koncert” odbędzie się 24 grudnia 2026 roku o godzinie 18:00. Całkowita liczba miejsc wynosi 100, z czego 20 zostało już zarezerwowanych.
+
+Liczba wolnych miejsc jest obliczana automatycznie:
+
+100 - 20 = 80 wolnych miejsc.
+
+**Przykładowe zestawienie wydarzeń:**
+
+| Nazwa wydarzenia | Wszystkie miejsca | Zarezerwowane | Wolne |
+|---|---:|---:|---:|
+| Koncert | 100 | 20 | 80 |
+| Spektakl teatralny | 80 | 35 | 45 |
+| Mecz piłki nożnej | 500 | 250 | 250 |
+| Stand-up | 120 | 75 | 45 |
+| Festiwal muzyczny | 1000 | 800 | 200 |
+| Wystawa fotografii | 60 | 15 | 45 |
+| Konferencja IT | 200 | 90 | 110 |
+| Pokaz filmowy | 150 | 110 | 40 |
+
+#### 5.4. Zapis danych do pliku
+
+Za zapisywanie informacji odpowiada metoda `ZapiszDoPliku()` znajdująca się w klasie `SystemRezerwacji`.
+
+Metoda pobiera wszystkie wydarzenia z listy, przekształca je do odpowiedniego formatu tekstowego za pomocą metody `DoLiniiPliku()`, a następnie zapisuje w wybranym pliku.
+
+Do zapisu wykorzystywana jest metoda `File.WriteAllLines()`. Dane zapisywane są z użyciem kodowania UTF-8 bez znacznika BOM.
+
+Po zakończeniu operacji użytkownik otrzymuje komunikat informujący o powodzeniu zapisu oraz liczbie zapisanych wydarzeń.
+
+#### 5.5. Odczytywanie danych z pliku
+
+Za odczytywanie informacji odpowiada metoda `WczytajZPliku()`.
+
+W pierwszej kolejności program sprawdza, czy wskazany plik istnieje. Następnie odczytuje wszystkie linie za pomocą metody `File.ReadAllLines()` i próbuje przekształcić je w obiekty klasy `Wydarzenie`.
+
+Podczas odczytu wykonywane są następujące czynności:
+
+- Sprawdzenie poprawności liczby pól w każdej linii.
+- Sprawdzenie poprawności formatu daty.
+- Sprawdzenie, czy liczba wszystkich miejsc jest prawidłowa.
+- Sprawdzenie, czy liczba zarezerwowanych miejsc mieści się w dozwolonym zakresie.
+- Pominięcie niepoprawnych wpisów.
+- Pominięcie wydarzeń o powtarzających się nazwach.
+
+Po zakończeniu odczytu dotychczasowa lista wydarzeń zostaje zastąpiona danymi z pliku. Program wyświetla komunikat zawierający liczbę poprawnie wczytanych wydarzeń oraz informację o ewentualnych pominiętych liniach.
+
+#### 5.6. Obsługa błędów podczas pracy z plikami
+
+Program posiada zabezpieczenia na wypadek problemów z zapisem lub odczytem danych.
+
+Jeżeli wskazany plik nie istnieje, użytkownik otrzymuje odpowiedni komunikat. W przypadku wystąpienia problemów z dostępem do pliku lub innym błędem podczas wykonywania operacji zastosowano obsługę wyjątków.
+
+Dzięki temu aplikacja może poinformować użytkownika o problemie zamiast nieoczekiwanie zakończyć swoje działanie.
+
+#### 5.7. Podsumowanie
+
+Zastosowanie zapisu i odczytu danych umożliwia trwałe przechowywanie informacji o wydarzeniach oraz rezerwacjach. Rozwiązanie to zwiększa funkcjonalność programu i pozwala użytkownikowi wygodnie zarządzać wydarzeniami bez konieczności ponownego wprowadzania danych po każdym uruchomieniu aplikacji.
+
+### 6. Sposób uruchomienia i obsługi programu
+
+Po uruchomieniu aplikacji w konsoli wyświetla się tytuł programu oraz menu główne z dostępnymi funkcjami.
+
+Użytkownik wybiera interesującą go opcję, wpisując odpowiedni numer od 0 do 7.
+
+W zależności od wybranej funkcji program pobiera wymagane informacje, wykonuje odpowiednią operację i wyświetla komunikat informujący o jej wyniku.
 
 Aby zakończyć działanie aplikacji, należy wybrać opcję 0.
 
-Testy automatyczne można uruchomić, przekazując programowi argument --testy.
+Program posiada również możliwość uruchomienia testów automatycznych poprzez przekazanie argumentu `--testy` podczas uruchamiania aplikacji.
 
-### 7. Podsumowanie
+### 7. Podsumowanie projektu
 
-Program System Rezerwacji Biletów umożliwia podstawowe zarządzanie wydarzeniami oraz rezerwacjami miejsc. Został podzielony na kilka klas, dzięki czemu poszczególne elementy odpowiadają za konkretne zadania.
+System Rezerwacji Biletów jest aplikacją konsolową napisaną w języku C#, która umożliwia podstawowe zarządzanie wydarzeniami oraz rezerwacjami miejsc.
 
-Aplikacja posiada mechanizm sprawdzania poprawności danych, obsługę błędów, możliwość zapisu i odczytu informacji z pliku oraz zestaw testów automatycznych sprawdzających najważniejsze funkcje programu.
+Program został podzielony na kilka klas, dzięki czemu poszczególne elementy odpowiadają za konkretne zadania. Zastosowano kolekcje do przechowywania danych, metody do wykonywania operacji, mechanizmy walidacji oraz obsługę wyjątków.
+
+Najważniejsze funkcjonalności programu to:
+
+- Dodawanie i wyszukiwanie wydarzeń.
+- Wyświetlanie listy wydarzeń posortowanej według daty.
+- Rezerwowanie i anulowanie miejsc.
+- Kontrolowanie dostępności miejsc.
+- Zapisywanie i odczytywanie danych z pliku tekstowego.
+- Sprawdzanie poprawności wprowadzanych danych.
+- Wykonywanie testów automatycznych.
+
+Projekt realizuje założenia prostego systemu rezerwacji biletów i może stanowić podstawę do dalszej rozbudowy o dodatkowe funkcjonalności.
 
 ---
 
-**Autor:** Szymon Wardas
+**Autor dokumentacji:** Szymon Wardas
 
-**Data:** 05.12.2026
+**Data:** 11.12.2026
