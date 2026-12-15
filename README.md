@@ -1,8 +1,14 @@
 DOKUMENTACJA TECHNICZNA PROGRAMU
-System Rezerwacji Biletów
+SYSTEM REZERWACJI BILETÓW
 1. Cel i przeznaczenie programu
 
-Celem programu jest stworzenie konsolowego systemu rezerwacji biletów, który umożliwia zarządzanie wydarzeniami oraz kontrolowanie dostępności miejsc. Aplikacja pozwala użytkownikowi dodawać nowe wydarzenia, rezerwować bilety, anulować istniejące rezerwacje, wyszukiwać wydarzenia oraz wyświetlać ich listę.
+Celem programu jest stworzenie konsolowego systemu rezerwacji biletów, który umożliwia zarządzanie wydarzeniami oraz kontrolowanie dostępności miejsc. Aplikacja pozwala użytkownikowi:
+
+Dodawać nowe wydarzenia.
+Rezerwować bilety.
+Anulować istniejące rezerwacje.
+Wyszukiwać wydarzenia.
+Wyświetlać listę dostępnych wydarzeń.
 
 Program umożliwia również zapisywanie danych do pliku tekstowego i ponowne ich odczytywanie. Dzięki temu informacje o wydarzeniach i liczbie zarezerwowanych miejsc mogą być przechowywane również po zamknięciu aplikacji.
 
@@ -165,8 +171,10 @@ Do sprawdzania danych liczbowych i dat wykorzystano między innymi metody int.Tr
 
 Zastosowano również instrukcje try-catch, które przechwytują wyjątki występujące podczas wykonywania operacji na plikach oraz tworzenia wydarzeń.
 
-Komunikaty wyświetlane użytkownikowi informują o powodzeniu operacji za pomocą oznaczenia [OK], a o błędach za pomocą [BŁĄD].
+Komunikaty wyświetlane użytkownikowi:
 
+[OK] – informuje o powodzeniu operacji.
+[BŁĄD] – informuje o wystąpieniu błędu.
 5. Zapis i odczyt danych
 
 Program posiada funkcję zapisywania oraz odczytywania danych z pliku tekstowego. Rozwiązanie to pozwala zachować wszystkie dodane wydarzenia wraz z informacjami o liczbie miejsc i aktualnie wykonanych rezerwacjach.
@@ -279,6 +287,9 @@ Zainstalowane środowisko .NET SDK.
 Terminal lub wiersz poleceń umożliwiający wykonywanie poleceń.
 Pliki źródłowe projektu.
 6.2. Uruchomienie programu w środowisku Visual Studio
+
+Aby uruchomić program za pomocą Visual Studio, należy wykonać następujące czynności:
+
 Uruchomić program Visual Studio.
 Otworzyć projekt Systemu Rezerwacji Biletów za pomocą pliku rozwiązania .sln lub pliku projektu .csproj.
 Poczekać na załadowanie projektu i przywrócenie wymaganych zależności.
@@ -295,7 +306,7 @@ W tym celu należy:
 
 Otworzyć terminal lub wiersz poleceń.
 Przejść do katalogu zawierającego plik projektu .csproj.
-Wykonać polecenie:
+Wykonać następujące polecenie:
 bash
 dotnet run
 
@@ -371,4 +382,5 @@ Projekt realizuje założenia prostego systemu rezerwacji biletów i może stano
 
 Autor dokumentacji: Szymon Wardas
 
+Data: 11.12.2026
 Data: 11.12.2026
